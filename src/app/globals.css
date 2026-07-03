@@ -207,6 +207,10 @@ a { text-decoration: none; }
 .ox-row-link { transition: background 160ms var(--ox-ease); }
 .ox-row-link:hover { background: var(--ox-chip); }
 
+/* Store-download buttons (project detail "GET THE APP" rail). */
+.ox-store-link { transition: border-color 160ms var(--ox-ease), background 160ms var(--ox-ease); }
+.ox-store-link:hover { border-color: var(--ox-amber-line-50); background: var(--ox-chip); }
+
 /* ===========================================================================
    Form fields
    =========================================================================== */

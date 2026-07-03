@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Button from "@/components/ox/Button";
@@ -24,19 +24,45 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 const metaLabel = { font: "500 11px var(--ox-font-mono)", color: "var(--ox-text-faint)", marginBottom: 7 } as const;
 const metaValue = { font: "600 15px var(--ox-font-sans)", color: "var(--ox-ink)" } as const;
 
-function StoreBadges({ appStore, googlePlay }: { appStore?: string; googlePlay?: string }) {
+function StoreLink({ href, kicker, name, icon }: { href: string; kicker: string; name: string; icon: ReactNode }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-      {appStore && (
-        <a href={appStore} target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
-          <Image src="/images/App_Store_Badge.svg" alt="Download on the App Store" width={160} height={48} />
-        </a>
-      )}
-      {googlePlay && (
-        <a href={googlePlay} target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
-          <Image src="/images/GooglePlay_Badge.png" alt="Get it on Google Play" width={162} height={48} />
-        </a>
-      )}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="ox-store-link"
+      style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", border: "1px solid var(--ox-line-2)", borderRadius: 9 }}
+    >
+      {icon}
+      <div>
+        <div style={{ font: "500 9px var(--ox-font-mono)", color: "var(--ox-text-faint)", lineHeight: 1 }}>{kicker}</div>
+        <div style={{ font: "600 13px var(--ox-font-sans)", color: "var(--ox-ink)", lineHeight: 1.3 }}>{name}</div>
+      </div>
+    </a>
+  );
+}
+
+const appleIcon = (
+  <svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor" style={{ color: "var(--ox-ink)", flexShrink: 0 }} aria-hidden>
+    <path d="M16.4 12.7c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.2 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.5 2 1 0 1.3-.6 2.5-.6s1.5.6 2.5.6c1 0 1.7-.9 2.4-1.9.7-1.1 1-2.1 1-2.2 0 0-1.9-.7-1.9-2.9zM14.5 6.8c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.5.9.1 1.8-.4 2.4-1.1z" />
+  </svg>
+);
+
+const googlePlayIcon = (
+  <svg width={20} height={20} viewBox="0 0 24 24" style={{ flexShrink: 0 }} aria-hidden>
+    <path d="M3.6 2.3c-.2.2-.3.5-.3.9v17.6c0 .4.1.7.3.9l.1.1L13.5 12v-.2L3.7 2.2l-.1.1z" fill="#00d4ff" />
+    <path d="M16.8 15.3 13.5 12v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.6 0 2.3l-3.9 2.2h-.1z" fill="#ffce00" />
+    <path d="m16.9 15.2-3.4-3.4L3.6 21.7c.4.4 1 .4 1.6.1l11.7-6.6" fill="#ff3d44" />
+    <path d="M16.9 8.6 5.2 2c-.6-.3-1.2-.3-1.6.1l9.9 9.7 3.4-3.2z" fill="#00f076" />
+  </svg>
+);
+
+function StoreLinks({ appStore, googlePlay }: { appStore?: string; googlePlay?: string }) {
+  return (
+    <div style={{ padding: "22px 24px", borderTop: "1px solid var(--ox-line)", display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ font: "500 11px var(--ox-font-mono)", color: "var(--ox-text-faint)" }}>GET THE APP</div>
+      {appStore && <StoreLink href={appStore} kicker="DOWNLOAD ON" name="App Store" icon={appleIcon} />}
+      {googlePlay && <StoreLink href={googlePlay} kicker="GET IT ON" name="Google Play" icon={googlePlayIcon} />}
     </div>
   );
 }
@@ -47,7 +73,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   if (!project) notFound();
 
   const { prev, next, index } = getAdjacent(id);
-  const liveUrl = project.href ?? project.appStore ?? project.googlePlay;
 
   return (
     <main className="ox-container">
@@ -76,12 +101,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
           <ProjectTags tags={project.tags} />
-          {project.href ? (
+          {project.href && (
             <Button href={project.href} external size="sm" arrow>
               Visit live site
             </Button>
-          ) : (
-            <StoreBadges appStore={project.appStore} googlePlay={project.googlePlay} />
           )}
         </div>
       </section>
@@ -130,26 +153,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
         {/* meta sidebar */}
         <aside className="ox-detail-aside" style={{ border: "1px solid var(--ox-line)", borderRadius: 14, overflow: "hidden" }}>
-          <div style={{ padding: "22px 24px", borderBottom: liveUrl ? "1px solid var(--ox-line)" : undefined }}>
+          <div style={{ padding: "22px 24px", borderBottom: project.href ? "1px solid var(--ox-line)" : undefined }}>
             <div style={metaLabel}>PLATFORM</div>
             <div style={metaValue}>{platformLabel(project.platform)}</div>
           </div>
-          {liveUrl && (
+          {project.href && (
             <a
-              href={liveUrl}
+              href={project.href}
               target="_blank"
               rel="noopener noreferrer"
               className="ox-row-link"
               style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 24px" }}
             >
               <div>
-                <div style={metaLabel}>{project.href ? "LIVE" : "DOWNLOAD"}</div>
-                <div style={{ font: "600 14px var(--ox-font-sans)", color: "var(--ox-accent)" }}>
-                  {project.href ? "Visit site" : "Get the app"}
-                </div>
+                <div style={metaLabel}>LIVE</div>
+                <div style={{ font: "600 14px var(--ox-font-sans)", color: "var(--ox-accent)" }}>Visit site</div>
               </div>
               <span style={{ font: "600 16px var(--ox-font-mono)", color: "var(--ox-accent)" }}>→</span>
             </a>
+          )}
+          {(project.appStore || project.googlePlay) && (
+            <StoreLinks appStore={project.appStore} googlePlay={project.googlePlay} />
           )}
         </aside>
       </div>
