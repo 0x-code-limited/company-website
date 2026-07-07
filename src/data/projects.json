@@ -8,6 +8,14 @@
     "tags": ["Web App", "Mobile", "iOS · Android"],
     "platform": "Both",
     "href": "https://milemark.camp",
+    "images": [
+      "/images/milemark/mobile-showcase.png",
+      "/images/milemark/web-map-full.png",
+      "/images/milemark/mobile-map.png",
+      "/images/milemark/web-detail.png",
+      "/images/milemark/mobile-detail.png",
+      "/images/milemark/mobile-saved.png"
+    ],
     "lead": "Discover campgrounds near you — even when you are off the grid.",
     "overview": [
       "Milemark helps people find campgrounds around them with a fast, location-aware mobile experience. The core challenge was the backcountry itself: the places people most want to camp are exactly where cell signal disappears.",
@@ -26,7 +34,13 @@
     "summary": "A mobile app improving access to BC property assessment data with clear, usable visuals.",
     "tags": ["Mobile", "iOS · Android"],
     "platform": "Mobile",
-    "images": ["/images/better-bc-assessment.png"],
+    "images": [
+      "/images/betterbcassessment/01-home.png",
+      "/images/betterbcassessment/02-locating.png",
+      "/images/betterbcassessment/03-result.png",
+      "/images/betterbcassessment/04-history.png",
+      "/images/betterbcassessment/05-onboarding.png"
+    ],
     "appStore": "https://apps.apple.com/ca/app/better-bc-assessment/id6504163154",
     "googlePlay": "https://play.google.com/store/apps/details?id=com.oxcode.betterbcassessment",
     "lead": "Making property assessment data clear, searchable, and genuinely usable.",
@@ -40,7 +54,6 @@
       "Built to scale with large public datasets"
     ]
   },
-
   {
     "id": "exchange-widget",
     "title": "Exchange Widget",
@@ -69,9 +82,17 @@
     "summary": "A free study app for the Canadian Citizenship Test — practice by category, take weighted mock exams, and track readiness, fully offline on web and mobile.",
     "tags": ["Web App", "Mobile", "iOS · Android"],
     "platform": "Both",
-    "images": ["/images/true-north-prep.png"],
+    "images": [
+      "/images/truenorthprep/website-home.png",
+      "/images/truenorthprep/app-home.png",
+      "/images/truenorthprep/website-categories.png",
+      "/images/truenorthprep/app-quiz.png",
+      "/images/truenorthprep/website-mock.png",
+      "/images/truenorthprep/app-result.png"
+    ],
     "href": "https://truenorthprep.ca",
     "lead": "Prepare for the Canadian Citizenship Test — by category, by mock exam, fully offline.",
+    "appStore":"https://apps.apple.com/us/app/true-north-prep/id6784186570",
     "overview": [
       "True North Prep is a free study app for the Canadian Citizenship Test. People practice by category, sit a weighted mock exam that mirrors the real thing, read the study guides, and watch their readiness climb over time.",
       "We shipped it on web and native iOS and Android from a shared foundation, with on-device persistence so every session, score, and study guide stays available with no connection at all."

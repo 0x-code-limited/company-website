@@ -6,7 +6,7 @@ import Button from "@/components/ox/Button";
 import Card from "@/components/ox/Card";
 import CTABanner from "@/components/ox/CTABanner";
 import Eyebrow from "@/components/ox/Eyebrow";
-import ProjectMedia from "@/components/ox/ProjectMedia";
+import ProjectGallery from "@/components/ox/ProjectGallery";
 import ProjectTags from "@/components/ox/ProjectTags";
 import { getAdjacent, getProject, platformLabel, prjLabel, projects } from "@/lib/projects";
 
@@ -112,16 +112,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {/* main grid */}
       <div className="ox-detail">
         <div>
-          <ProjectMedia
-            initials={project.initials}
-            image={project.images?.[0]}
-            corners={4}
-            inset={18}
-            size={20}
-            fontSize={80}
-            style={{ height: 380, borderRadius: 16, border: "1px solid var(--ox-line)", overflow: "hidden", marginBottom: 48 }}
-            sizes="(max-width: 880px) 100vw, 860px"
-          />
+          <ProjectGallery initials={project.initials} images={project.images} />
 
           <div style={{ font: "500 13px var(--ox-font-mono)", color: "var(--ox-accent)", marginBottom: 18 }}>{"// overview"}</div>
           {project.overview.map((para, i) => (
