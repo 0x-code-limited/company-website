@@ -5,9 +5,15 @@
     "initials": "MM",
     "featured": true,
     "summary": "A location-based website and mobile app for discovering campgrounds, with full access for the backcountry where signal disappears.",
-    "tags": ["Web App", "Mobile", "iOS · Android"],
+    "tags": [
+      "Web App",
+      "Mobile",
+      "iOS · Android"
+    ],
     "platform": "Both",
     "href": "https://milemark.camp",
+    "appStore": "https://apps.apple.com/us/app/milemark-campground-finder/id6779515208",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.zeroxcode.milemark",
     "images": [
       "/images/milemark/mobile-showcase.png",
       "/images/milemark/web-map-full.png",
@@ -32,7 +38,10 @@
     "title": "Better BC Assessment",
     "initials": "BCA",
     "summary": "A mobile app improving access to BC property assessment data with clear, usable visuals.",
-    "tags": ["Mobile", "iOS · Android"],
+    "tags": [
+      "Mobile",
+      "iOS · Android"
+    ],
     "platform": "Mobile",
     "images": [
       "/images/betterbcassessment/01-home.png",
@@ -59,9 +68,14 @@
     "title": "Exchange Widget",
     "initials": "FX",
     "summary": "A home-screen currency exchange widget with live rates and quick-glance conversions.",
-    "tags": ["Widget", "iOS · Android"],
+    "tags": [
+      "Widget",
+      "iOS · Android"
+    ],
     "platform": "Mobile",
-    "images": ["/images/exchange-widget.png"],
+    "images": [
+      "/images/exchange-widget.png"
+    ],
     "appStore": "https://apps.apple.com/us/app/exchangewidget/id6762816436",
     "googlePlay": "https://play.google.com/store/apps/details?id=com.zeroxcode.exchangewidget",
     "lead": "Live exchange rates, right on your home screen.",
@@ -80,7 +94,11 @@
     "title": "True North Prep",
     "initials": "TNP",
     "summary": "A free study app for the Canadian Citizenship Test — practice by category, take weighted mock exams, and track readiness, fully offline on web and mobile.",
-    "tags": ["Web App", "Mobile", "iOS · Android"],
+    "tags": [
+      "Web App",
+      "Mobile",
+      "iOS · Android"
+    ],
     "platform": "Both",
     "images": [
       "/images/truenorthprep/website-home.png",
@@ -92,7 +110,7 @@
     ],
     "href": "https://truenorthprep.ca",
     "lead": "Prepare for the Canadian Citizenship Test — by category, by mock exam, fully offline.",
-    "appStore":"https://apps.apple.com/us/app/true-north-prep/id6784186570",
+    "appStore": "https://apps.apple.com/us/app/true-north-prep/id6784186570",
     "overview": [
       "True North Prep is a free study app for the Canadian Citizenship Test. People practice by category, sit a weighted mock exam that mirrors the real thing, read the study guides, and watch their readiness climb over time.",
       "We shipped it on web and native iOS and Android from a shared foundation, with on-device persistence so every session, score, and study guide stays available with no connection at all."
