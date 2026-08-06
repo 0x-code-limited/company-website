@@ -111,6 +111,7 @@
     "href": "https://truenorthprep.ca",
     "lead": "Prepare for the Canadian Citizenship Test — by category, by mock exam, fully offline.",
     "appStore": "https://apps.apple.com/us/app/true-north-prep/id6784186570",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.zeroxcode.truenorthprep",
     "overview": [
       "True North Prep is a free study app for the Canadian Citizenship Test. People practice by category, sit a weighted mock exam that mirrors the real thing, read the study guides, and watch their readiness climb over time.",
       "We shipped it on web and native iOS and Android from a shared foundation, with on-device persistence so every session, score, and study guide stays available with no connection at all."
