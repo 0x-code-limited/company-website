@@ -1,54 +1,32 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Marketing site for 0x Code Limited: Home, Projects index, per-project case studies, Blog, About, Contact. Next.js 16 App Router, React 19, Tailwind v4 (PostCSS plugin), TypeScript strict, pnpm. No tests — `pnpm lint` and `pnpm build` are the checks.
 
-## Project
+Built on the **0x Code design system**: a dark-default, amber-accented "terminal / build-log" brand with a warm-paper light theme.
 
-Marketing site for 0x Code Limited. Multi-page site (Home, Projects index, per-project case studies, About, Contact) built on the **0x Code design system** — a dark-default, amber-accented, "terminal / build-log" brand with a warm-paper light theme. Next.js 16 App Router, React 19, Tailwind v4 (PostCSS plugin), TypeScript strict. No test setup.
+## Data
 
-## Commands
+- `src/data/projects.json` and `src/data/posts.json` are the source of truth for every project and blog surface. Read them through `src/lib/projects.ts` / `src/lib/posts.ts`, never the JSON directly — the loaders own ordering (projects: array order; posts: `date` descending) and `posts.ts` drops `draft: true` entries.
+- `public/images/` holds all project, post, and brand imagery. Every `images` / `cover` / `image` path in the JSON must match a file here.
 
-```bash
-npm run dev     # next dev --turbopack
-npm run build   # next build --turbopack
-npm run start   # serve production build
-npm run lint    # eslint (next/core-web-vitals + next/typescript)
-```
+Adding a project: use the `add-project` skill. Adding a post: [`docs/adding-a-post.md`](docs/adding-a-post.md).
 
-## Architecture
+## Components
 
-- `src/app/` — App Router. `layout.tsx` is the shared chrome: `Header` (sticky nav + theme toggle), `Footer`, and a `beforeInteractive` inline script that applies the saved theme before first paint (no flash). Routes:
-  - `/` (`page.tsx`) — Home: hero + terminal build-log, services grid, 3-up projects preview, about strip, CTA.
-  - `/projects` — index: featured project row + grid of the rest.
-  - `/projects/[id]` — dynamic case-study page. `generateStaticParams` prerenders one per project; `generateMetadata` sets per-project title/description.
-  - `/about`, `/contact` — About and Contact. Contact's form panel is the only stateful UI (`src/components/ContactForm.tsx`).
-  - `/better-bc-assessment` and `/exchange-widget` — legacy URLs that `permanentRedirect` (308) to `/projects/<id>`. `better-bc-assessment/privacy/page.tsx` still embeds `public/privacy.html` via `<iframe>`.
-- `src/components/ox/` — the design-system primitives (`Button`, `Eyebrow`, `SectionDivider`, `Tag`, `Chip`, `Card`, `TerminalWindow`, `BracketFrame`, `CTABanner`, `Input`, `Select`, `ProjectMedia`, `Logo`). All are server components styled with inline styles over CSS-variable tokens; hover/focus states live as `.ox-*` classes in `globals.css`. `Header`, `ThemeToggle`, and `ContactForm` are the only client components.
-- `src/lib/projects.ts` — typed loader over the JSON: `Project` interface + helpers (`getProject`, `getFeatured`, `getAdjacent`, `prjLabel`). Import project data from here, not the JSON directly.
-- `src/data/projects.json` — source of truth for every project surface (see "Adding a project").
-- `public/images/` — all project and brand imagery. `images` paths in `projects.json` must match files here.
-- `public/privacy.html` — static privacy page; linked from the footer and embedded by the BC Assessment privacy route.
-- `public/app-ads.txt` — served at site root for ad-network verification; do not move.
+`src/components/ox/` holds the design-system primitives. They are **server components styled with inline styles over CSS-variable tokens**; because a stylesheet `:hover` can't override an inline-set property, resting *and* hover/focus styles for interactive elements both live as `.ox-*` classes in `globals.css`. `Header`, `ThemeToggle`, and `ContactForm` are the only client components — keep it that way.
 
 ## Styling
 
-The design system lives entirely in `src/app/globals.css`:
-- **Tokens** — `--ox-*` CSS variables under `:root` (dark, the default) and `[data-theme="light"]` (warm paper). One amber accent (`--ox-accent`) over a near-black neutral ladder; `--ox-amber-fixed` is the amber that stays amber in both themes (CTA fills).
-- **Fonts** — Space Grotesk (display + body) and JetBrains Mono (every label, eyebrow, nav link, button, tag, code line) via a Google Fonts `@import`. Reference them through `var(--ox-font-sans)` / `var(--ox-font-mono)`.
-- **Interactive classes** — `.ox-btn*`, `.ox-card*`, `.ox-field*`, `.ox-nav-link`, `.ox-link-muted`, `.ox-toggle`, etc. hold hover/focus rules so components can stay server components (a stylesheet `:hover` can't override an inline-set property, so resting + hover styles for interactive elements are both in CSS).
-- **Layout classes** — `.ox-container` (1240px max, 56px gutter) and the page grids (`.ox-hero`, `.ox-detail`, `.ox-grid-2`, …) collapse to one column under 880px.
+The whole design system lives in `src/app/globals.css`:
 
-Theme is toggled by `ThemeToggle`, which flips `data-theme` on `<html>` and persists to `localStorage('0x-theme')`. Tailwind v4 is still imported but the UI is built from the `ox` system, not utility classes.
+- **Tokens** — `--ox-*` variables under `:root` (dark, the default) and `[data-theme="light"]` (warm paper). One amber accent (`--ox-accent`) over a near-black neutral ladder; `--ox-amber-fixed` stays amber in both themes (CTA fills).
+- **Fonts** — Space Grotesk (display + body) and JetBrains Mono (every label, eyebrow, nav link, button, tag, code line), via `var(--ox-font-sans)` / `var(--ox-font-mono)`.
+- **Layout** — `.ox-container` and the page grids (`.ox-hero`, `.ox-detail`, `.ox-grid-2`, …) collapse to one column under 880px.
 
-## Path alias
+Tailwind is still imported but the UI is built from the `ox` system, not utility classes. Theme is toggled by `ThemeToggle`, which flips `data-theme` on `<html>` and persists to `localStorage('0x-theme')`; an inline `beforeInteractive` script in `layout.tsx` applies it before first paint.
 
-`@/*` → `./src/*` (see `tsconfig.json`).
+## Gotchas
 
-## Adding a project
-
-The `/projects/[id]` route is dynamic, so no route scaffolding is needed — just data + an image:
-
-1. Append an entry to `src/data/projects.json`. Array order is display order (drives the `PRJ.0n` index and prev/next nav). Shape (`Project` in `src/lib/projects.ts`):
-   - Required: `id` (slug), `title`, `initials`, `summary` (card text), `tags` (first renders amber/accent, rest muted), `platform` (`"Web"`, `"Mobile"`, or `"Both"` — the detail sidebar PLATFORM meta), `lead`, `overview` (string[]), `highlights` (string[]).
-   - Optional: `images` (string[] of real screenshots; the first is the primary tile/hero, falls back to the gradient + initials tile when omitted), `href` (live site → "Visit live site" button + sidebar "Visit site"), `appStore` / `googlePlay` (render store badges when there's no `href`), `featured` (true → the large feature row on `/projects`).
-2. Drop any referenced `images` into `public/images/`.
+- `src/app/better-bc-assessment/` and `src/app/exchange-widget/` are legacy 308 redirects to `/projects/<id>`, not page templates — don't scaffold from them. `better-bc-assessment/privacy/page.tsx` embeds `public/privacy.html` via `<iframe>`.
+- `public/app-ads.txt` is served at the site root for ad-network verification; leave it there.
+- `/blog/[slug]` sets `dynamicParams = false`, so an unknown slug 404s without a render — a new post must be in `posts.json` at build time.
