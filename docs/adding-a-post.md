@@ -9,4 +9,4 @@ Data + images only — `/blog/[slug]` is dynamic and prerenders every published 
 3. Inside any block `text`/`items`, the only inline syntax is `[label](href)`, `**bold**`, and `` `code` `` — parsed by `PostBody`. Absolute `http(s)` links open in a new tab; anything else routes through `next/link`.
 4. Drop any referenced `cover`/`image` files into `public/images/`.
 
-Longform drafts live as markdown in `blog/` (untracked); they are the writing surface, `posts.json` is what ships.
+Longform drafts live as markdown in `blog/`; they are the writing surface, `posts.json` is what ships.
