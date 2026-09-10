@@ -4,6 +4,7 @@ import Logo from "@/components/ox/Logo";
 const footerLinks: [label: string, href: string][] = [
   ["Home", "/"],
   ["Projects", "/projects"],
+  ["Blog", "/blog"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];

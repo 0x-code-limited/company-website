@@ -9,6 +9,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const navLinks: [label: string, href: string][] = [
   ["home", "/"],
   ["projects", "/projects"],
+  ["blog", "/blog"],
   ["about", "/about"],
 ];
 

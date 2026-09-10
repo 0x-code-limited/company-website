@@ -3,9 +3,11 @@ import Button from "@/components/ox/Button";
 import Card from "@/components/ox/Card";
 import CTABanner from "@/components/ox/CTABanner";
 import Eyebrow from "@/components/ox/Eyebrow";
+import PostCard from "@/components/ox/PostCard";
 import ProjectMedia from "@/components/ox/ProjectMedia";
 import SectionDivider from "@/components/ox/SectionDivider";
 import TerminalWindow from "@/components/ox/TerminalWindow";
+import { getRecentPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
 
 const services: [id: string, title: string, body: string][] = [
@@ -17,6 +19,7 @@ const services: [id: string, title: string, body: string][] = [
 
 export default function Home() {
   const preview = projects.slice(0, 3);
+  const [latest] = getRecentPosts(1);
 
   return (
     <main className="ox-container">
@@ -70,6 +73,22 @@ export default function Home() {
           </div>
         </TerminalWindow>
       </section>
+
+      {/* latest post */}
+      {latest && (
+        <section style={{ padding: "0 0 96px" }}>
+          <SectionDivider
+            label="0x.blog"
+            meta={
+              <Link href="/blog" className="ox-link-muted" style={{ font: "500 12px var(--ox-font-mono)" }}>
+                view all →
+              </Link>
+            }
+            style={{ marginBottom: 40 }}
+          />
+          <PostCard post={latest} variant="feature" />
+        </section>
+      )}
 
       {/* services */}
       <section style={{ padding: "8px 0 96px" }}>

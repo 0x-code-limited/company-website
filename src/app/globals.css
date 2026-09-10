@@ -385,6 +385,26 @@ textarea.ox-field { line-height: 1.5; resize: vertical; }
 .ox-detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; padding: 56px 0 70px; align-items: start; }
 .ox-detail-aside { position: sticky; top: 90px; }
 .ox-prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ox-post { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; padding: 48px 0 70px; align-items: start; }
+.ox-post-aside { position: sticky; top: 90px; }
+
+/* ===========================================================================
+   Blog body copy — inline link / code styling for text coming from posts.json
+   =========================================================================== */
+.ox-post-body a {
+  color: var(--ox-accent);
+  border-bottom: 1px solid var(--ox-amber-line);
+  transition: border-color 160ms var(--ox-ease), color 160ms var(--ox-ease);
+}
+.ox-post-body a:hover { border-bottom-color: var(--ox-accent); color: var(--ox-accent-hover); }
+.ox-post-body code {
+  font: 500 .88em var(--ox-font-mono);
+  color: var(--ox-ink-2);
+  background: var(--ox-chip);
+  border: 1px solid var(--ox-line);
+  border-radius: 5px;
+  padding: 2px 6px;
+}
 
 @media (max-width: 880px) {
   .ox-nav-inner { padding: 16px 24px; }
@@ -397,10 +417,13 @@ textarea.ox-field { line-height: 1.5; resize: vertical; }
   .ox-preview,
   .ox-grid-2,
   .ox-feature,
+  .ox-post,
   .ox-detail { grid-template-columns: 1fr; }
   .ox-hero { padding: 56px 0 64px; gap: 36px; }
   .ox-contact-grid { padding: 56px 0 72px; gap: 40px; }
-  .ox-detail-aside { position: static; }
+  .ox-post { gap: 40px; }
+  .ox-detail-aside,
+  .ox-post-aside { position: static; }
 }
 
 @media (max-width: 560px) {
