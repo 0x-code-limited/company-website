@@ -1,11 +1,11 @@
 ---
-name: condense-article
+name: summarize-blog
 description: Generate -short and -tldr companions for a blog article markdown file.
 disable-model-invocation: true
 argument-hint: <path/to/article.md>
 ---
 
-# Condense Article
+# Summarize Blog
 
 Given an article at `<dir>/<name>.md`, write two companions beside it:
 

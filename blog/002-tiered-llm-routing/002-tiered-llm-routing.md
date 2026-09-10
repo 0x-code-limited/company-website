@@ -2,6 +2,8 @@
 
 ### How a simple question — "which model should we use?" — turned into a carrier-style tiering system, and what the data did to our assumptions along the way
 
+![Twelve models benchmarked, three shipped](images/tiered-llm-routing/cover.png)
+
 ---
 
 We had just shipped natural-language search for [Milemark](https://milemark.camp), a map of campgrounds. You type *"find me a dog-friendly campground within 2 hours of Vancouver with decent cell coverage and showers, available this weekend"* and the map applies the filters. Behind it: one gateway call, a zod schema, `temperature: 0`, and a model ID sitting in an environment variable.
@@ -86,6 +88,9 @@ Four findings, in ascending order of how much they changed our plans.
 
 **Price bought nothing.** Haiku and Opus 4 both scored 100%. Opus costs **14×** more and is *slower*. This is a structured-extraction task, not a reasoning task — the ceiling is low, and cheap models reach it. The expensive tier's distinguishing feature in our results was that two of its three members couldn't do the job at all.
 
+![Haiku, Grok and Opus all scored 100%; Opus costs $31.70 per thousand queries against Haiku's $2.23](images/tiered-llm-routing/price-bought-nothing.png)
+*Same score, 14× the bill. The column that decides things is dollars per thousand queries, and the expensive tier lost it.*
+
 **The free tier doesn't exist.** Of the three genuinely free *text* models: one couldn't hold a structured-output schema at all (0/20), one failed 17 of 20 calls on gateway errors, and the best managed 70%.
 
 **No OpenAI model can serve this endpoint.** All of them — `gpt-4-turbo`, `gpt-5`, `gpt-5-mini` — failed 100% with the same error:
@@ -124,6 +129,9 @@ Not sequential position — **complexity routing.** Your 30th search, if it's ha
 
 This is strictly better than a positional ladder, and it makes the counters mean something different. They stop being positions in a sequence and become **per-tier budgets**, spent whenever a query of that difficulty arrives.
 
+![Positional ladder versus complexity routing: the same three models, assigned by search position on the left and by query difficulty on the right](images/tiered-llm-routing/position-vs-difficulty.png)
+*Same three models, same daily bill. Only the question the router asks changed.*
+
 ---
 
 ## Part 5: The heuristic that didn't survive the data
@@ -150,6 +158,9 @@ Its difficulty isn't *arity*. It's a **hedged scalar** — "well-reviewed" and "
 
 No countable surface feature separates that from *"camping within 50 km of Banff"*, which every model gets right.
 
+![Twenty sentences: twelve easy, six medium, two hard. The dimension-count rule caught one hard sentence and missed the other](images/tiered-llm-routing/heuristic-missed-half.png)
+*The rule survived a design review and died against 20 rows. The sentence it missed has two dimensions, no date, and both cheap models fail it identically.*
+
 Meanwhile, a **raw length threshold** separated hard from easy with a perfect confusion matrix. It was also a two-point fit with no causal story, and a 72-character prompt-injection attempt was long *and* handled fine by the free model. Fitting to n=2 is not a router, it's a coincidence you're about to deploy.
 
 **This is the part of the story I'd most want another team to steal.** The heuristic felt obviously right. It survived a design discussion. It died in ninety seconds against 20 rows of real data. If we'd shipped it, the failure would have been *invisible* — a mis-routed sentence doesn't error, it returns a confident, plausible, wrong answer.
@@ -173,6 +184,9 @@ And four of the five silent failures clustered on one thing: **dates.**
 
 That's not a curve fit. That's a **named capability gap**: this model cannot do date arithmetic. And a date-phrase regex is trivially cheap and reliable.
 
+![The free model's eight failures: three loud timeouts, five silent wrong answers, four of them on dates](images/tiered-llm-routing/silent-failures.png)
+*Loud failures escalate away. Silent ones never show up in an error rate, and four of five were the same missing capability.*
+
 So the router became two mechanism-backed bands rather than one tuned threshold:
 
 ```
@@ -192,6 +206,9 @@ One more thing the data killed: the idea that escalation is a quality net. On th
 **Three tiers.** Haiku (100%, budget 5/day), Gemini Flash Lite (90%, budget 25/day), and a free model — **uncapped**.
 
 Uncapping the free tier was the moment the carrier analogy paid off. A carrier doesn't stop your data at 25GB; it slows it. Our free tier costs nothing, so capping it was pure friction. Which means the "you've used your daily limit" message — the thing originally asked for — **became unreachable.** No user is ever told they're done. That's the whole point.
+
+![Three tiers: Haiku at 5 a day, Gemini Flash Lite at 25 a day, and an uncapped free model. Claims walk down, failures escalate up](images/tiered-llm-routing/three-tiers.png)
+*The claim walks down to the first tier with budget. A failed parse escalates one tier up, capped at two calls. The floor has no cap, so nobody hits a wall.*
 
 **Routing is a pure function.** `routeTier(query): 1 | 2 | 3`. No gateway call, no latency, unit-tested against all 20 corpus sentences in CI. It's the component most likely to rot silently, so it's the one with the cheapest test.
 
