@@ -55,6 +55,10 @@ export interface Post {
   lead: string;
   /** The post itself. */
   body: PostBlock[];
+  /** Condensed edition (~30% of `body`). Enables the full/short/tldr switch. */
+  short?: PostBlock[];
+  /** Glance edition (a bulleted list + a one-line "so what"). */
+  tldr?: PostBlock[];
   /** Extra pills shown after the category (e.g. "Milemark", "Release"). */
   tags?: string[];
   /** Optional hero image; also the card tile. Falls back to the gradient tile. */
@@ -94,9 +98,18 @@ export function formatDate(date: string): string {
   });
 }
 
-/** Rough read time from the body text — "4 min read". */
-export function readingTime(post: Post): string {
-  const words = post.body.reduce((total, block) => {
+/** The reading editions of a post, longest first. Only `full` is guaranteed. */
+export const POST_MODES = ["full", "short", "tldr"] as const;
+export type PostMode = (typeof POST_MODES)[number];
+
+/** The block array for a mode, or `undefined` if the post doesn't ship that edition. */
+export function postBlocks(post: Post, mode: PostMode): PostBlock[] | undefined {
+  return mode === "full" ? post.body : post[mode];
+}
+
+/** Rough read time from the body text — "4 min read". Pass `blocks` to time another edition. */
+export function readingTime(post: Post, blocks: PostBlock[] = post.body): string {
+  const words = blocks.reduce((total, block) => {
     const text =
       block.type === "list" ? block.items.join(" ")
       : block.type === "code" ? block.lines.join(" ")

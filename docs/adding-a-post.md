@@ -8,5 +8,6 @@ Data + images only — `/blog/[slug]` is dynamic and prerenders every published 
 2. Write `body` as blocks — one block per design-system surface, no markdown parser involved: `paragraph`, `heading`, `list` (`items`), `quote` (`text`, `attribution`), `image` (`src`, `alt`, `caption`), `code` (`lines`, `title` → a `TerminalWindow`), `callout` (`text`, `title`, `href`, `linkLabel`). The first `paragraph` renders one step larger as the lead.
 3. Inside any block `text`/`items`, the only inline syntax is `[label](href)`, `**bold**`, and `` `code` `` — parsed by `PostBody`. Absolute `http(s)` links open in a new tab; anything else routes through `next/link`.
 4. Drop any referenced `cover`/`image` files into `public/images/`.
+5. Optional: add `short` and/or `tldr` block arrays (same block vocabulary) to enable the full / short / tldr switch above the article. The `condense-article` skill derives both from a markdown draft in `blog/`.
 
 Longform drafts live as markdown in `blog/`; they are the writing surface, `posts.json` is what ships.

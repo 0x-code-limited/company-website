@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Card from "@/components/ox/Card";
 import CTABanner from "@/components/ox/CTABanner";
 import Eyebrow from "@/components/ox/Eyebrow";
-import PostBody from "@/components/ox/PostBody";
+import PostReader from "@/components/ox/PostReader";
 import Tag from "@/components/ox/Tag";
 import { formatDate, getAdjacentPosts, getPost, logLabel, posts, readingTime } from "@/lib/posts";
 import { getProject } from "@/lib/projects";
@@ -114,7 +114,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               />
             </div>
           )}
-          <PostBody blocks={post.body} />
+          <PostReader post={post} />
         </article>
 
         {/* meta sidebar */}

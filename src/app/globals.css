@@ -406,6 +406,65 @@ textarea.ox-field { line-height: 1.5; resize: vertical; }
   padding: 2px 6px;
 }
 
+/* ===========================================================================
+   Blog edition switch (full / short / tldr) — a radio group; the checked
+   input picks which `.ox-modes-panel` is shown, no JS.
+   =========================================================================== */
+.ox-modes-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+}
+.ox-modes-legend {
+  float: left;
+  padding: 0;
+  margin-right: 10px;
+  font: 500 12.5px var(--ox-font-mono);
+  color: var(--ox-accent);
+  letter-spacing: .08em;
+}
+.ox-modes-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ox-modes-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 12px;
+  font: 500 12.5px var(--ox-font-mono);
+  color: var(--ox-text-muted);
+  background: var(--ox-chip);
+  border: 1px solid var(--ox-line-2);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 160ms var(--ox-ease), border-color 160ms var(--ox-ease);
+}
+.ox-modes-time { font-size: 11px; color: var(--ox-text-faint); }
+.ox-modes-label:hover { color: var(--ox-accent); border-color: var(--ox-accent); }
+.ox-modes-input:focus-visible + .ox-modes-label { outline: 2px solid var(--ox-accent); outline-offset: 2px; }
+.ox-modes-input:checked + .ox-modes-label {
+  color: var(--ox-accent);
+  border-color: var(--ox-amber-line);
+  background: color-mix(in srgb, var(--ox-accent) 12%, transparent);
+}
+.ox-modes-panel { display: none; }
+.ox-modes:has(.ox-modes-input[value="full"]:checked) .ox-modes-panel[data-mode="full"],
+.ox-modes:has(.ox-modes-input[value="short"]:checked) .ox-modes-panel[data-mode="short"],
+.ox-modes:has(.ox-modes-input[value="tldr"]:checked) .ox-modes-panel[data-mode="tldr"] { display: block; }
+/* Browsers without :has() get the full article. */
+@supports not selector(:has(*)) {
+  .ox-modes-switch { display: none; }
+  .ox-modes-panel[data-mode="full"] { display: block; }
+}
+
 @media (max-width: 880px) {
   .ox-nav-inner { padding: 16px 24px; }
   .ox-hero,
