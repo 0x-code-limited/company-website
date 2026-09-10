@@ -81,9 +81,9 @@ Target filename is `<slug>.<ext>` matching the `images` path. Use `cp` via Bash.
 
 ### 5. Verify
 
-- `npm run lint` — must pass.
-- `npm run build` — catches missing image files, broken `generateStaticParams`, and type errors against the `Project` interface. Run it unless the user says to skip.
-- Tell the user they can `npm run dev` and visit `/`, `/projects`, and `/projects/<id>` to see the new entry.
+- `pnpm lint` — must pass.
+- `pnpm build` — catches missing image files, broken `generateStaticParams`, and type errors against the `Project` interface. Run it unless the user says to skip.
+- Tell the user they can `pnpm dev` and visit `/`, `/projects`, and `/projects/<id>` to see the new entry.
 
 ## Things to avoid
 
