@@ -8,7 +8,15 @@ import { formatDate, readingTime, type Post } from "@/lib/posts";
  * switches between the large feature row (media beside copy) and the standard
  * grid card, mirroring the projects index.
  */
-export default function PostCard({ post, variant = "grid" }: { post: Post; variant?: "grid" | "feature" }) {
+export default function PostCard({
+  post,
+  variant = "grid",
+  priority = false,
+}: {
+  post: Post;
+  variant?: "grid" | "feature";
+  priority?: boolean;
+}) {
   const feature = variant === "feature";
 
   const meta = (
@@ -32,6 +40,7 @@ export default function PostCard({ post, variant = "grid" }: { post: Post; varia
         size={feature ? 18 : 16}
         style={feature ? { minHeight: 260 } : undefined}
         sizes="(max-width: 880px) 100vw, 560px"
+        priority={priority}
       />
       <div
         style={

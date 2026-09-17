@@ -43,6 +43,7 @@ export default function ProjectsPage() {
             size={18}
             style={{ minHeight: 280 }}
             sizes="(max-width: 880px) 100vw, 560px"
+            priority
           />
           <div style={{ padding: "42px 44px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <ProjectTags tags={featured.tags} style={{ marginBottom: 16 }} />

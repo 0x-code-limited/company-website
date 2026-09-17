@@ -29,7 +29,7 @@ export default function BlogPage() {
 
       <section style={{ padding: "24px 0 40px" }}>
         <div style={{ marginBottom: 24 }}>
-          <PostCard post={featured} variant="feature" />
+          <PostCard post={featured} variant="feature" priority />
         </div>
 
         <div className="ox-grid-2">

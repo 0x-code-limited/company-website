@@ -17,6 +17,7 @@ export default function ProjectMedia({
   inset = 14,
   size = 16,
   sizes = "(max-width: 768px) 100vw, 600px",
+  priority = false,
   style,
 }: {
   initials: string;
@@ -28,6 +29,8 @@ export default function ProjectMedia({
   inset?: number;
   size?: number;
   sizes?: string;
+  /** Set on the one image that is the page's LCP candidate (above-the-fold hero/feature). */
+  priority?: boolean;
   style?: CSSProperties;
 }) {
   return (
@@ -44,7 +47,7 @@ export default function ProjectMedia({
       }}
     >
       {image ? (
-        <Image src={image} alt="" fill sizes={sizes} style={{ objectFit: "cover", zIndex: 0 }} />
+        <Image src={image} alt="" fill sizes={sizes} priority={priority} style={{ objectFit: "cover", zIndex: 0 }} />
       ) : (
         <span style={{ font: `700 ${fontSize}px var(--ox-font-sans)`, color: "var(--ox-amber-faint)" }}>{initials}</span>
       )}
